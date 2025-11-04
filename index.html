@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نيرا - مطعم ومأكولات فاخرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent-orange: #ff7b25;
+            --accent-peach: #ff9a76;
+            --text-light: #f5f5f5;
+            --text-gray: #aaaaaa;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            background-color: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--text-light);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-right: 25px;
+        }
+
+        nav ul li:last-child {
+            margin-right: 0;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-orange);
+            background-color: rgba(255, 123, 37, 0.1);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .menu-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--text-light);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-orange), var(--accent-peach));
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 25px;
+            margin: 0 10px 10px;
+            background-color: var(--secondary-dark);
+            border: none;
+            border-radius: 30px;
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .category-tab.active {
+            background: linear-gradient(to right, var(--accent-orange), var(--accent-peach));
+            color: var(--primary-dark);
+        }
+
+        .category-tab:hover:not(.active) {
+            background-color: rgba(255, 123, 37, 0.2);
+            color: var(--accent-orange);
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .col-lg-8 {
+            flex: 0 0 66.666667%;
+            max-width: 66.666667%;
+            padding: 0 15px;
+        }
+
+        .col-lg-4 {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+            padding: 0 15px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .menu-item {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .menu-item-price {
+            color: var(--accent-orange);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .menu-item-description {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, var(--accent-orange), var(--accent-peach));
+            border: none;
+            border-radius: 8px;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 123, 37, 0.4);
+        }
+
+        .add-to-cart-btn:disabled {
+            background: var(--text-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .cart-container {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 100px;
+            margin-bottom: 30px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-header h3 {
+            font-size: 22px;
+            color: var(--accent-orange);
+            margin: 0;
+        }
+
+        .cart-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .cart-item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-left: 10px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-light);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--accent-orange);
+            color: var(--primary-dark);
+        }
+
+        .cart-item-quantity {
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 18px;
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .remove-item:hover {
+            color: var(--danger);
+        }
+
+        .cart-summary {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .total-price {
+            color: var(--accent-orange);
+        }
+
+        .customer-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 2px rgba(255, 123, 37, 0.2);
+        }
+
+        .submit-order-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, var(--accent-orange), var(--accent-peach));
+            border: none;
+            border-radius: 8px;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 123, 37, 0.4);
+        }
+
+        .submit-order-btn:disabled {
+            background: var(--text-gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .order-code-section {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .order-code {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin: 15px 0;
+            letter-spacing: 5px;
+            background: rgba(255, 123, 37, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .order-instructions {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: var(--secondary-dark);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-orange);
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-left: 20px;
+        }
+
+        .footer-links li a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links li a:hover {
+            color: var(--accent-orange);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            color: var(--text-gray);
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-gray);
+        }
+
+        .empty-cart i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--text-gray);
+        }
+
+        .menu-closed-message {
+            background-color: var(--secondary-dark);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-closed-message h3 {
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+
+        .menu-closed-message p {
+            color: var(--text-gray);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.error {
+            background-color: var(--danger);
+        }
+
+        @media (max-width: 992px) {
+            .col-lg-8, .col-lg-4 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+            
+            .cart-container {
+                position: static;
+                margin-top: 30px;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                margin-top: 20px;
+            }
+
+            .footer-links li {
+                margin: 0 10px;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cart-item-info {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .cart-item-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-tab {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo" id="restaurant-logo">نيرا<span>.</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#menu">القائمة</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="restaurant-name">نيرا - تجربة طعام استثنائية</h1>
+            <p id="hero-text">الطعم اللي بيخليك ترجع تاني و تاني</p>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>قائمة الطعام</h2>
+            </div>
+
+            <div id="menu-closed-message" class="menu-closed-message" style="display: none;">
+                <h3>المطعم مغلق حالياً</h3>
+                <p>نعتذر، المطعم غير متاح حاليًا لتلقي الطلبات. يرجى المحاولة في وقت لاحق.</p>
+            </div>
+
+            <div id="menu-content">
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="all">الكل</button>
+                    <button class="category-tab" data-category="burger">برجر</button>
+                    <button class="category-tab" data-category="pasta">باستا</button>
+                    <button class="category-tab" data-category="salad">سلطات</button>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="menu-grid" id="menu-items">
+                            <!-- سيتم تحميل العناصر بواسطة JavaScript -->
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="cart-container">
+                            <div class="cart-header">
+                                <h3>سلة الطلبات</h3>
+                                <span class="cart-count" id="cart-count">0</span>
+                            </div>
+                            
+                            <div class="cart-items" id="cart-items">
+                                <div class="empty-cart">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <p>سلة طلباتك فارغة</p>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-summary">
+                                <div class="cart-total">
+                                    <span>المجموع:</span>
+                                    <span class="total-price" id="total-price">0.00 ر.س</span>
+                                </div>
+                                
+                                <div class="customer-form">
+                                    <div class="form-group">
+                                        <label for="customer-name">الاسم</label>
+                                        <input type="text" id="customer-name" class="form-control" placeholder="أدخل اسمك">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="customer-phone">رقم الهاتف</label>
+                                        <input type="tel" id="customer-phone" class="form-control" placeholder="أدخل رقم هاتفك">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="customer-address">العنوان</label>
+                                        <textarea id="customer-address" class="form-control" rows="3" placeholder="أدخل عنوانك"></textarea>
+                                    </div>
+                                    <button class="submit-order-btn" id="submit-order" disabled>
+                                        <i class="fas fa-paper-plane"></i>
+                                        إرسال الطلب
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="order-confirmation" class="order-code-section" style="display: none;">
+        <h3>تم استلام طلبك بنجاح!</h3>
+        <p class="order-instructions">يرجى حفظ رقم الطلب لتتبعه:</p>
+        <div class="order-code" id="order-code-display"></div>
+        <p>سيتم تجهيز طلبك قريباً. شكراً لاختيارك نيرا!</p>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo" id="footer-logo">نيرا</div>
+                <ul class="footer-links">
+                    <li><a href="#menu">القائمة</a></li>
+                </ul>
+                <div class="copyright">
+                    &copy; 2023 نيرا. جميع الحقوق محفوظة.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // تهيئة القائمة والسلة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تهيئة بيانات القائمة في localStorage إذا لم تكن موجودة
+            if (!localStorage.getItem('niraMenu')) {
+                const defaultMenu = [
+                    {
+                        id: 1,
+                        name: "برجر لحم بقري",
+                        price: 35.00,
+                        category: "burger",
+                        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "برجر لحم بقري طازج مع خضروات وصوص خاص"
+                    },
+                    {
+                        id: 2,
+                        name: "برجر دجاج",
+                        price: 28.00,
+                        category: "burger",
+                        image: "https://images.unsplash.com/photo-1606755962773-d324e74532a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "برجر دجاج مشوي مع مايونيز الثوم"
+                    },
+                    {
+                        id: 3,
+                        name: "باستا كريمي",
+                        price: 32.00,
+                        category: "pasta",
+                        image: "https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "باستا مع صوص كريمي وفطر طازج"
+                    },
+                    {
+                        id: 4,
+                        name: "سلطة سيزر",
+                        price: 22.00,
+                        category: "salad",
+                        image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "سلطة طازجة مع صوص سيزر خاص"
+                    }
+                ];
+                localStorage.setItem('niraMenu', JSON.stringify(defaultMenu));
+            }
+            
+            // تهيئة الطلبات في localStorage إذا لم تكن موجودة
+            if (!localStorage.getItem('niraOrders')) {
+                localStorage.setItem('niraOrders', JSON.stringify([]));
+            }
+            
+            // تهيئة السلة في localStorage إذا لم تكن موجودة
+            if (!localStorage.getItem('niraCart')) {
+                localStorage.setItem('niraCart', JSON.stringify([]));
+            }
+            
+            // تهيئة إعدادات المطعم
+            if (!localStorage.getItem('niraSettings')) {
+                localStorage.setItem('niraSettings', JSON.stringify({
+                    menuOpen: true,
+                    restaurantName: "نيرا",
+                    heroText: "الطعم اللي بيخليك ترجع تاني و تاني"
+                }));
+            }
+            
+            // تحميل بيانات العميل المحفوظة
+            loadCustomerData();
+            
+            // تحميل إعدادات المطعم
+            loadRestaurantSettings();
+            
+            // تحميل عناصر القائمة
+            loadMenuItems();
+            
+            // تحميل عناصر السلة
+            loadCartItems();
+            
+            // إعداد مستمعي الأحداث
+            setupEventListeners();
+        });
+
+        // تحميل بيانات العميل المحفوظة
+        function loadCustomerData() {
+            const customerData = JSON.parse(localStorage.getItem('niraCustomerData'));
+            if (customerData) {
+                document.getElementById('customer-name').value = customerData.name || '';
+                document.getElementById('customer-phone').value = customerData.phone || '';
+                document.getElementById('customer-address').value = customerData.address || '';
+            }
+        }
+
+        // حفظ بيانات العميل تلقائياً
+        function saveCustomerData() {
+            const customerData = {
+                name: document.getElementById('customer-name').value,
+                phone: document.getElementById('customer-phone').value,
+                address: document.getElementById('customer-address').value
+            };
+            localStorage.setItem('niraCustomerData', JSON.stringify(customerData));
+        }
+
+        // تحميل إعدادات المطعم
+        function loadRestaurantSettings() {
+            const settings = JSON.parse(localStorage.getItem('niraSettings'));
+            
+            // تحديث اسم المطعم
+            document.getElementById('restaurant-name').textContent = settings.restaurantName + ' - تجربة طعام استثنائية';
+            document.getElementById('restaurant-logo').innerHTML = `${settings.restaurantName}<span>.</span>`;
+            document.getElementById('footer-logo').textContent = settings.restaurantName;
+            
+            // تحديث نص الشعار
+            document.getElementById('hero-text').textContent = settings.heroText;
+            
+            // التحقق من حالة القائمة
+            if (!settings.menuOpen) {
+                document.getElementById('menu-closed-message').style.display = 'block';
+                document.getElementById('menu-content').style.display = 'none';
+            } else {
+                document.getElementById('menu-closed-message').style.display = 'none';
+                document.getElementById('menu-content').style.display = 'block';
+            }
+        }
+
+        // تحميل عناصر القائمة
+        function loadMenuItems() {
+            const menuItemsContainer = document.getElementById('menu-items');
+            const menuData = JSON.parse(localStorage.getItem('niraMenu'));
+            
+            menuItemsContainer.innerHTML = '';
+            
+            if (menuData.length === 0) {
+                menuItemsContainer.innerHTML = '<p style="text-align: center; grid-column: 1 / -1; color: var(--text-gray);">لا توجد عناصر في القائمة حالياً</p>';
+                return;
+            }
+            
+            menuData.forEach((item, index) => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.dataset.category = item.category;
+                menuItem.style.animationDelay = `${index * 0.1}s`;
+                
+                menuItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="menu-item-image">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3 class="menu-item-name">${item.name}</h3>
+                            <span class="menu-item-price">${item.price.toFixed(2)} ر.س</span>
+                        </div>
+                        <p class="menu-item-description">${item.description}</p>
+                        <button class="add-to-cart-btn" data-id="${item.id}">
+                            <i class="fas fa-plus"></i>
+                            أضف إلى الطلب
+                        </button>
+                    </div>
+                `;
+                
+                menuItemsContainer.appendChild(menuItem);
+            });
+        }
+
+        // تحميل عناصر السلة
+        function loadCartItems() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCountElement = document.getElementById('cart-count');
+            const totalPriceElement = document.getElementById('total-price');
+            const submitOrderBtn = document.getElementById('submit-order');
+            const cart = JSON.parse(localStorage.getItem('niraCart'));
+            
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>سلة طلباتك فارغة</p>
+                    </div>
+                `;
+                totalPriceElement.textContent = '0.00 ر.س';
+                cartCountElement.textContent = '0';
+                submitOrderBtn.disabled = true;
+                return;
+            }
+            
+            let totalPrice = 0;
+            let totalItems = 0;
+            
+            cart.forEach(item => {
+                totalPrice += item.price * item.quantity;
+                totalItems += item.quantity;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toFixed(2)} ر.س</div>
+                        </div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <button class="quantity-btn decrease" data-id="${item.id}">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="cart-item-quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            totalPriceElement.textContent = `${totalPrice.toFixed(2)} ر.س`;
+            cartCountElement.textContent = totalItems;
+            
+            // تفعيل زر الإرسال إذا كانت السلة تحتوي على عناصر
+            submitOrderBtn.disabled = false;
+        }
+
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // أزرار التبويب
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // إزالة الصفة النشطة من جميع الأزرار
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    
+                    // إضافة الصفة النشطة للزر المختار
+                    this.classList.add('active');
+                    
+                    // تصفية عناصر القائمة
+                    const category = this.dataset.category;
+                    filterMenuItems(category);
+                });
+            });
+            
+            // أزرار إضافة إلى السلة
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart-btn') || e.target.closest('.add-to-cart-btn')) {
+                    const button = e.target.classList.contains('add-to-cart-btn') ? e.target : e.target.closest('.add-to-cart-btn');
+                    const itemId = parseInt(button.dataset.id);
+                    addToCart(itemId);
+                }
+            });
+            
+            // أزرار التحكم في الكمية
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('increase') || e.target.closest('.increase')) {
+                    const button = e.target.classList.contains('increase') ? e.target : e.target.closest('.increase');
+                    const itemId = parseInt(button.dataset.id);
+                    updateQuantity(itemId, 1);
+                }
+                
+                if (e.target.classList.contains('decrease') || e.target.closest('.decrease')) {
+                    const button = e.target.classList.contains('decrease') ? e.target : e.target.closest('.decrease');
+                    const itemId = parseInt(button.dataset.id);
+                    updateQuantity(itemId, -1);
+                }
+            });
+            
+            // أزرار إزالة العناصر
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-item') || e.target.closest('.remove-item')) {
+                    const button = e.target.classList.contains('remove-item') ? e.target : e.target.closest('.remove-item');
+                    const itemId = parseInt(button.dataset.id);
+                    removeFromCart(itemId);
+                }
+            });
+            
+            // زر إرسال الطلب
+            document.getElementById('submit-order').addEventListener('click', submitOrder);
+            
+            // حفظ بيانات العميل عند التغيير
+            document.getElementById('customer-name').addEventListener('input', saveCustomerData);
+            document.getElementById('customer-phone').addEventListener('input', saveCustomerData);
+            document.getElementById('customer-address').addEventListener('input', saveCustomerData);
+        }
+
+        // تصفية عناصر القائمة حسب التصنيف
+        function filterMenuItems(category) {
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // إضافة عنصر إلى السلة
+        function addToCart(itemId) {
+            const menuData = JSON.parse(localStorage.getItem('niraMenu'));
+            const cart = JSON.parse(localStorage.getItem('niraCart'));
+            
+            const menuItem = menuData.find(item => item.id === itemId);
+            
+            if (!menuItem) return;
+            
+            // التحقق إذا كان العنصر موجوداً بالفعل في السلة
+            const existingItem = cart.find(item => item.id === itemId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: menuItem.id,
+                    name: menuItem.name,
+                    price: menuItem.price,
+                    image: menuItem.image,
+                    quantity: 1
+                });
+            }
+            
+            // حفظ السلة المحدثة في localStorage
+            localStorage.setItem('niraCart', JSON.stringify(cart));
+            
+            // إعادة تحميل عناصر السلة
+            loadCartItems();
+            
+            // عرض إشعار النجاح
+            showToast('تمت إضافة العنصر إلى سلة الطلبات');
+            
+            // تأثير على الزر
+            const button = document.querySelector(`.add-to-cart-btn[data-id="${itemId}"]`);
+            button.style.animation = 'pulse 0.5s ease';
+            setTimeout(() => {
+                button.style.animation = '';
+            }, 500);
+        }
+
+        // تحديث كمية العنصر
+        function updateQuantity(itemId, change) {
+            let cart = JSON.parse(localStorage.getItem('niraCart'));
+            
+            // البحث عن العنصر في السلة
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            
+            if (itemIndex === -1) return;
+            
+            // تحديث الكمية
+            cart[itemIndex].quantity += change;
+            
+            // إذا كانت الكمية صفر أو أقل، قم بإزالة العنصر
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1);
+                showToast('تم إزالة العنصر من سلة الطلبات');
+            }
+            
+            // حفظ السلة المحدثة في localStorage
+            localStorage.setItem('niraCart', JSON.stringify(cart));
+            
+            // إعادة تحميل عناصر السلة
+            loadCartItems();
+        }
+
+        // إزالة عنصر من السلة
+        function removeFromCart(itemId) {
+            let cart = JSON.parse(localStorage.getItem('niraCart'));
+            
+            // البحث عن العنصر في السلة
+            const itemIndex = cart.findIndex(item => item.id === itemId);
+            
+            if (itemIndex === -1) return;
+            
+            // إزالة العنصر من السلة
+            cart.splice(itemIndex, 1);
+            
+            // حفظ السلة المحدثة في localStorage
+            localStorage.setItem('niraCart', JSON.stringify(cart));
+            
+            // إعادة تحميل عناصر السلة
+            loadCartItems();
+            
+            // عرض إشعار النجاح
+            showToast('تم إزالة العنصر من سلة الطلبات');
+        }
+
+        // إرسال الطلب
+        function submitOrder() {
+            const cart = JSON.parse(localStorage.getItem('niraCart'));
+            const customerName = document.getElementById('customer-name').value;
+            const customerPhone = document.getElementById('customer-phone').value;
+            const customerAddress = document.getElementById('customer-address').value;
+            
+            // التحقق من صحة النموذج
+            if (!customerName || !customerPhone || !customerAddress) {
+                showToast('يرجى ملء جميع الحقول المطلوبة', 'error');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showToast('السلة فارغة، أضف عناصر قبل إرسال الطلب', 'error');
+                return;
+            }
+            
+            // حساب المجموع
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+            });
+            
+            // إنشاء الطلب
+            const order = {
+                id: generateOrderId(),
+                customerName,
+                customerPhone,
+                customerAddress,
+                items: [...cart],
+                total,
+                status: 'جديد',
+                timestamp: new Date().toISOString()
+            };
+            
+            // الحصول على الطلبات الحالية
+            const orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+            
+            // إضافة الطلب الجديد
+            orders.push(order);
+            
+            // حفظ الطلبات في localStorage
+            localStorage.setItem('niraOrders', JSON.stringify(orders));
+            
+            // تفريغ السلة
+            localStorage.setItem('niraCart', JSON.stringify([]));
+            
+            // إعادة تحميل عناصر السلة
+            loadCartItems();
+            
+            // عرض رمز الطلب
+            document.getElementById('order-code-display').textContent = order.id;
+            document.getElementById('order-confirmation').style.display = 'block';
+            
+            // التمرير إلى قسم رمز الطلب
+            document.getElementById('order-confirmation').scrollIntoView({ behavior: 'smooth' });
+            
+            // عرض إشعار النجاح
+            showToast('تم إرسال الطلب بنجاح! رقم الطلب: ' + order.id);
+            
+            // إعادة تعبئة النموذج ببيانات العميل المحفوظة (للاستخدام المستقبلي)
+            loadCustomerData();
+        }
+
+        // توليد معرف طلب فريد
+        function generateOrderId() {
+            // الحصول على التاريخ الحالي
+            const now = new Date();
+            const dateStr = now.toISOString().split('T')[0].replace(/-/g, '');
+            
+            // الحصول على آخر معرف طلب
+            const orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+            let lastOrderId = 0;
+            
+            if (orders.length > 0) {
+                // البحث عن آخر طلب تم إنشاؤه اليوم
+                const todayOrders = orders.filter(order => {
+                    const orderDate = new Date(order.timestamp).toISOString().split('T')[0];
+                    return orderDate === now.toISOString().split('T')[0];
+                });
+                
+                if (todayOrders.length > 0) {
+                    // الحصول على آخر معرف طلب لليوم
+                    const lastOrder = todayOrders.reduce((prev, current) => {
+                        return parseInt(prev.id.split('-')[1]) > parseInt(current.id.split('-')[1]) ? prev : current;
+                    });
+                    
+                    lastOrderId = parseInt(lastOrder.id.split('-')[1]);
+                }
+            }
+            
+            // زيادة العداد
+            const newOrderId = lastOrderId + 1;
+            
+            // إنشاء معرف الطلب الجديد
+            return `ORD-${newOrderId.toString().padStart(4, '0')}`;
+        }
+
+        // عرض الإشعارات
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            
+            // تعيين لون الخلفية حسب النوع
+            if (type === 'error') {
+                toast.className = 'toast error';
+            } else {
+                toast.className = 'toast';
+            }
+            
+            // إضافة أيقونة مناسبة
+            if (type === 'error') {
+                toast.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            } else {
+                toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            }
+            
+            // عرض الإشعار
+            toast.classList.add('show');
+            
+            // إخفاء الإشعار بعد 3 ثوان
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

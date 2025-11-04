@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نيرا - تسجيل دخول المطبخ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0f0f0f;
+            --secondary-dark: #1a1a1a;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4e4a7;
+            --text-light: #ffffff;
+            --text-gray: #b0b0b0;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1a1a1a 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Login Styles */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(15, 15, 15, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .login-logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .login-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-title {
+            font-size: 18px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: rgba(231, 76, 60, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-header {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .dashboard-main {
+            padding: 100px 0 30px;
+            min-height: 100vh;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(15, 15, 15, 0.9));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .stat-new .stat-icon {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        .stat-preparing .stat-icon {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--info);
+        }
+
+        .stat-ready .stat-icon {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--success);
+        }
+
+        .stat-revenue .stat-icon {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, var(--text-light), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .orders-section {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9), rgba(15, 15, 15, 0.9));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        .order-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            transition: var(--transition);
+            animation: slideInUp 0.5s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-id {
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--accent-gold);
+        }
+
+        .order-time {
+            color: var(--text-gray);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .customer-info {
+            margin-bottom: 15px;
+        }
+
+        .customer-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .customer-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .customer-detail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .order-items {
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .item-quantity {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .order-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .total-price {
+            color: var(--accent-gold);
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+            min-width: 120px;
+            justify-content: center;
+        }
+
+        .btn-prepare {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--info);
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-prepare:hover {
+            background: rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-ready {
+            background: rgba(39, 174, 96, 0.2);
+            color: var(--success);
+            border: 1px solid rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-ready:hover {
+            background: rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-complete {
+            background: rgba(149, 165, 166, 0.2);
+            color: #95a5a6;
+            border: 1px solid rgba(149, 165, 166, 0.3);
+        }
+
+        .btn-complete:hover {
+            background: rgba(149, 165, 166, 0.3);
+        }
+
+        .btn-print {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+            border: 1px solid rgba(155, 89, 182, 0.3);
+        }
+
+        .btn-print:hover {
+            background: rgba(155, 89, 182, 0.3);
+        }
+
+        .btn-cancel {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--danger);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-cancel:hover {
+            background: rgba(231, 76, 60, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--secondary-dark), var(--primary-dark));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--text-light);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* Sound Control */
+        .sound-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 10000;
+        }
+
+        .toast {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(15, 15, 15, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .customer-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-actions {
+                flex-direction: column;
+            }
+            
+            .status-btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page">
+        <div class="login-page">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">
+                        <div class="login-logo-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="login-logo-text">نيرا</div>
+                    </div>
+                    <div class="login-title">تسجيل الدخول - المطبخ</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم" value="kitchen">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" value="1234">
+                </div>
+                
+                <button class="btn btn-primary" id="login-btn" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+                
+                <div class="back-link">
+                    <a href="index.html">العودة للصفحة الرئيسية</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard-page" class="hidden">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="logo-text">نيرا | المطبخ</div>
+                    </div>
+                    <div class="header-actions">
+                        <div class="user-profile">
+                            <div class="user-avatar">
+                                <i class="fas fa-user-chef"></i>
+                            </div>
+                            <span>طاقم المطبخ</span>
+                        </div>
+                        <button class="btn btn-secondary" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل خروج
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="container">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-new">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value" id="new-orders-count">0</div>
+                        <div class="stat-label">طلبات جديدة</div>
+                    </div>
+                    
+                    <div class="stat-card stat-preparing">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-value" id="preparing-orders-count">0</div>
+                        <div class="stat-label">قيد التحضير</div>
+                    </div>
+                    
+                    <div class="stat-card stat-ready">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="ready-orders-count">0</div>
+                        <div class="stat-label">جاهزة للتسليم</div>
+                    </div>
+                    
+                    <div class="stat-card stat-revenue">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-value" id="today-revenue">0 ر.س</div>
+                        <div class="stat-label">الإيرادات اليوم</div>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div class="orders-section">
+                    <div class="section-header">
+                        <div class="section-title">الطلبات المباشرة</div>
+                        <div class="section-actions">
+                            <button class="btn btn-primary" id="refresh-orders">
+                                <i class="fas fa-sync-alt"></i>
+                                تحديث الطلبات
+                            </button>
+                            <button class="btn btn-secondary" id="sound-toggle">
+                                <i class="fas fa-bell"></i>
+                                تفعيل الإشعارات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="orders-grid" id="orders-container">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sound Control -->
+        <div class="sound-control">
+            <button id="stop-sound" class="btn btn-danger" style="display: none;">
+                <i class="fas fa-volume-mute"></i>
+                إيقاف الصوت
+            </button>
+        </div>
+
+        <!-- Cancel Order Modal -->
+        <div id="cancelModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">إلغاء الطلب</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>الطلب: <strong id="cancel-order-id"></strong></p>
+                    <div class="form-group">
+                        <label class="form-label">سبب الإلغاء *</label>
+                        <textarea id="cancel-reason" class="form-control" rows="4" placeholder="يرجى كتابة سبب إلغاء الطلب..." required></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-danger" id="confirm-cancel">
+                        <i class="fas fa-times"></i>
+                        تأكيد الإلغاء
+                    </button>
+                    <button class="btn btn-secondary" id="close-cancel-modal">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toast-container"></div>
+
+        <!-- Audio Element -->
+        <audio id="notification-sound" loop>
+            <source src="933.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // بيانات تسجيل الدخول
+        const kitchenCredentials = [
+            { username: "kitchen", password: "1234" },
+            { username: "admin", password: "123" }
+        ];
+
+        // متغيرات التطبيق
+        let soundEnabled = true;
+        let soundInterval;
+        let currentCancelOrderId = null;
+        let previousOrdersCount = 0;
+
+        // التحقق من حالة تسجيل الدخول
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('kitchenLoggedIn') === 'true';
+            
+            if (isLoggedIn) {
+                showDashboard();
+            }
+            
+            setupLoginEvents();
+        });
+
+        // إعداد أحداث التسجيل
+        function setupLoginEvents() {
+            document.getElementById('login-btn').addEventListener('click', login);
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        }
+
+        // تسجيل الدخول
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const validUser = kitchenCredentials.find(cred => 
+                cred.username === username && cred.password === password
+            );
+            
+            if (validUser) {
+                localStorage.setItem('kitchenLoggedIn', 'true');
+                localStorage.setItem('kitchenUser', username);
+                showDashboard();
+                showToast('تم تسجيل الدخول بنجاح', 'success');
+            } else {
+                showToast('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        // عرض لوحة التحكم
+        function showDashboard() {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('dashboard-page').classList.remove('hidden');
+            
+            setupDashboardEvents();
+            loadDashboardData();
+            
+            // تحديث البيانات كل 10 ثوانٍ
+            setInterval(loadDashboardData, 10000);
+        }
+
+        // إعداد أحداث لوحة التحكم
+        function setupDashboardEvents() {
+            // تسجيل الخروج
+            document.getElementById('logout-btn').addEventListener('click', logout);
+            
+            // تحديث الطلبات
+            document.getElementById('refresh-orders').addEventListener('click', loadDashboardData);
+            
+            // تبديل الصوت
+            document.getElementById('sound-toggle').addEventListener('click', toggleSound);
+            
+            // إيقاف الصوت
+            document.getElementById('stop-sound').addEventListener('click', stopNotificationSound);
+            
+            // أحداث النافذة المنبثقة
+            document.querySelector('.close-modal').addEventListener('click', closeCancelModal);
+            document.getElementById('close-cancel-modal').addEventListener('click', closeCancelModal);
+            document.getElementById('confirm-cancel').addEventListener('click', confirmCancelOrder);
+            
+            // إغلاق النافذة عند النقر خارجها
+            document.getElementById('cancelModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeCancelModal();
+                }
+            });
+        }
+
+        // تسجيل الخروج
+        function logout() {
+            localStorage.setItem('kitchenLoggedIn', 'false');
+            localStorage.removeItem('kitchenUser');
+            location.reload();
+        }
+
+        // تبديل حالة الصوت
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const button = document.getElementById('sound-toggle');
+            if (soundEnabled) {
+                button.innerHTML = '<i class="fas fa-bell"></i> تفعيل الإشعارات';
+                showToast('تم تفعيل الإشعارات الصوتية', 'success');
+            } else {
+                button.innerHTML = '<i class="fas fa-bell-slash"></i> إيقاف الإشعارات';
+                showToast('تم إيقاف الإشعارات الصوتية', 'warning');
+                stopNotificationSound();
+            }
+        }
+
+        // تحميل بيانات لوحة التحكم
+        function loadDashboardData() {
+            const orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+            const activeOrders = orders.filter(order => 
+                order.status !== 'مكتمل' && order.status !== 'ملغي'
+            );
+
+            checkForNewOrders(activeOrders.length);
+            updateStats(orders);
+            updateOrdersDisplay(orders);
+        }
+
+        // التحقق من طلبات جديدة
+        function checkForNewOrders(currentOrdersCount) {
+            if (soundEnabled && currentOrdersCount > previousOrdersCount) {
+                startNotificationSound();
+            }
+            previousOrdersCount = currentOrdersCount;
+        }
+
+        // تشغيل صوت الإشعار
+        function startNotificationSound() {
+            const sound = document.getElementById('notification-sound');
+            const stopButton = document.getElementById('stop-sound');
+            
+            sound.play().catch(e => console.log('Error playing sound:', e));
+            stopButton.style.display = 'block';
+
+            soundInterval = setTimeout(() => {
+                stopNotificationSound();
+            }, 120000);
+        }
+
+        // إيقاف صوت الإشعار
+        function stopNotificationSound() {
+            const sound = document.getElementById('notification-sound');
+            const stopButton = document.getElementById('stop-sound');
+            
+            sound.pause();
+            sound.currentTime = 0;
+            stopButton.style.display = 'none';
+            clearTimeout(soundInterval);
+        }
+
+        // تحديث الإحصائيات
+        function updateStats(orders) {
+            const today = new Date().toISOString().split('T')[0];
+            const todayOrders = orders.filter(order => {
+                const orderDate = new Date(order.timestamp).toISOString().split('T')[0];
+                return orderDate === today;
+            });
+
+            const newOrders = todayOrders.filter(order => order.status === 'جديد');
+            const preparingOrders = todayOrders.filter(order => order.status === 'جاري التحضير');
+            const readyOrders = todayOrders.filter(order => order.status === 'جاهز');
+            const totalRevenue = todayOrders.reduce((sum, order) => sum + order.total, 0);
+
+            document.getElementById('new-orders-count').textContent = newOrders.length;
+            document.getElementById('preparing-orders-count').textContent = preparingOrders.length;
+            document.getElementById('ready-orders-count').textContent = readyOrders.length;
+            document.getElementById('today-revenue').textContent = `${totalRevenue.toFixed(2)} ر.س`;
+        }
+
+        // تحديث عرض الطلبات
+        function updateOrdersDisplay(orders) {
+            const container = document.getElementById('orders-container');
+            const activeOrders = orders.filter(order => 
+                order.status !== 'مكتمل' && order.status !== 'ملغي'
+            ).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            container.innerHTML = '';
+
+            if (activeOrders.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-gray);">
+                        <i class="fas fa-clipboard-list" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3 style="margin-bottom: 10px; font-weight: 600;">لا توجد طلبات نشطة</h3>
+                        <p>سيظهر هنا الطلبات الجديدة فور وصولها</p>
+                    </div>
+                `;
+                return;
+            }
+
+            activeOrders.forEach((order, index) => {
+                const orderCard = createOrderCard(order, index);
+                container.appendChild(orderCard);
+            });
+        }
+
+        // إنشاء بطاقة طلب
+        function createOrderCard(order, index) {
+            const card = document.createElement('div');
+            card.className = `order-card`;
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            card.innerHTML = `
+                <div class="order-header">
+                    <div class="order-id">#${order.id}</div>
+                    <div class="order-time">${formatTime(order.timestamp)}</div>
+                </div>
+                
+                <div class="customer-info">
+                    <div class="customer-name">
+                        <i class="fas fa-user"></i>
+                        ${order.customerName}
+                    </div>
+                    <div class="customer-details">
+                        <div class="customer-detail">
+                            <i class="fas fa-phone"></i>
+                            ${order.customerPhone}
+                        </div>
+                        <div class="customer-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${order.customerAddress}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-items">
+                    ${order.items.map(item => `
+                        <div class="order-item">
+                            <span class="item-name">${item.name}</span>
+                            <span class="item-quantity">${item.quantity}x</span>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="order-total">
+                    <span>المجموع:</span>
+                    <span class="total-price">${order.total.toFixed(2)} ر.س</span>
+                </div>
+                
+                <div class="order-actions">
+                    ${order.status === 'جديد' ? `
+                        <button class="status-btn btn-prepare" onclick="updateOrderStatus('${order.id}', 'جاري التحضير')">
+                            <i class="fas fa-fire"></i>
+                            بدء التحضير
+                        </button>
+                    ` : ''}
+                    
+                    ${order.status === 'جاري التحضير' ? `
+                        <button class="status-btn btn-ready" onclick="updateOrderStatus('${order.id}', 'جاهز')">
+                            <i class="fas fa-check"></i>
+                            تم التجيهز
+                        </button>
+                    ` : ''}
+                    
+                    ${order.status === 'جاهز' ? `
+                        <button class="status-btn btn-complete" onclick="updateOrderStatus('${order.id}', 'مكتمل')">
+                            <i class="fas fa-flag-checkered"></i>
+                            تأكيد التسليم
+                        </button>
+                    ` : ''}
+
+                    <button class="status-btn btn-print" onclick="printOrder('${order.id}')">
+                        <i class="fas fa-print"></i>
+                        طباعة
+                    </button>
+
+                    ${order.status !== 'مكتمل' && order.status !== 'ملغي' ? `
+                        <button class="status-btn btn-cancel" onclick="openCancelModal('${order.id}')">
+                            <i class="fas fa-times"></i>
+                            إلغاء
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+
+            return card;
+        }
+
+        // تحديث حالة الطلب
+        window.updateOrderStatus = function(orderId, newStatus) {
+            let orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+            const orderIndex = orders.findIndex(order => order.id === orderId);
+            
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = newStatus;
+                localStorage.setItem('niraOrders', JSON.stringify(orders));
+                showToast(`تم تحديث حالة الطلب ${orderId}`, 'success');
+                loadDashboardData();
+                stopNotificationSound();
+            }
+        };
+
+        // فتح نافذة الإلغاء
+        window.openCancelModal = function(orderId) {
+            currentCancelOrderId = orderId;
+            document.getElementById('cancel-order-id').textContent = orderId;
+            document.getElementById('cancelModal').style.display = 'block';
+            document.getElementById('cancel-reason').value = '';
+        };
+
+        // إغلاق نافذة الإلغاء
+        function closeCancelModal() {
+            document.getElementById('cancelModal').style.display = 'none';
+            currentCancelOrderId = null;
+        }
+
+        // تأكيد الإلغاء
+        function confirmCancelOrder() {
+            const reason = document.getElementById('cancel-reason').value.trim();
+            
+            if (!reason) {
+                showToast('يرجى كتابة سبب الإلغاء', 'error');
+                return;
+            }
+
+            if (currentCancelOrderId) {
+                let orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+                const orderIndex = orders.findIndex(order => order.id === currentCancelOrderId);
+                
+                if (orderIndex !== -1) {
+                    orders[orderIndex].status = 'ملغي';
+                    orders[orderIndex].cancelReason = reason;
+                    orders[orderIndex].cancelledAt = new Date().toISOString();
+                    
+                    localStorage.setItem('niraOrders', JSON.stringify(orders));
+                    showToast(`تم إلغاء الطلب ${currentCancelOrderId}`, 'success');
+                    closeCancelModal();
+                    loadDashboardData();
+                }
+            }
+        }
+
+        // طباعة الطلب
+        window.printOrder = function(orderId) {
+            const orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+            const order = orders.find(order => order.id === orderId);
+            
+            if (order) {
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <html dir="rtl">
+                    <head>
+                        <title>فاتورة ${order.id}</title>
+                        <style>
+                            body { font-family: 'Cairo', sans-serif; padding: 20px; }
+                            .header { text-align: center; margin-bottom: 20px; }
+                            .order-info { margin-bottom: 20px; }
+                            table { width: 100%; border-collapse: collapse; }
+                            th, td { padding: 8px; text-align: right; border-bottom: 1px solid #ddd; }
+                            .total { font-weight: bold; font-size: 18px; margin-top: 20px; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <h2>نيرا - فاتورة طلب</h2>
+                            <p>${order.id} - ${formatDate(order.timestamp)}</p>
+                        </div>
+                        <div class="order-info">
+                            <h3>معلومات العميل:</h3>
+                            <p>الاسم: ${order.customerName}</p>
+                            <p>الهاتف: ${order.customerPhone}</p>
+                            <p>العنوان: ${order.customerAddress}</p>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الصنف</th>
+                                    <th>الكمية</th>
+                                    <th>السعر</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${order.items.map(item => `
+                                    <tr>
+                                        <td>${item.name}</td>
+                                        <td>${item.quantity}</td>
+                                        <td>${(item.price * item.quantity).toFixed(2)} ر.س</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <div class="total">
+                            <p>المجموع: ${order.total.toFixed(2)} ر.س</p>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                printWindow.print();
+            }
+        };
+
+        // تنسيق الوقت
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleTimeString('ar-EG', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+
+        // تنسيق التاريخ
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleDateString('ar-EG');
+        }
+
+        // عرض الإشعارات
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                container.removeChild(toast);
+            }, 4000);
+        }
+
+        // تهيئة البيانات
+        if (!localStorage.getItem('niraOrders')) {
+            localStorage.setItem('niraOrders', JSON.stringify([]));
+        }
+
+        // تهيئة عدد الطلبات السابق
+        const orders = JSON.parse(localStorage.getItem('niraOrders')) || [];
+        previousOrdersCount = orders.filter(order => 
+            order.status !== 'مكتمل' && order.status !== 'ملغي'
+        ).length;
+    </script>
+</body>
+</html>
